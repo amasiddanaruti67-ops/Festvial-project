@@ -109,6 +109,7 @@ development.
 
 The `pyproject.toml` file configures Vercel to serve the Flask application
 through `run:app`. The app currently uses a local SQLite database, which is
-appropriate for local development but is not persistent across Vercel
-serverless invocations. Use a persistent external database before relying on
-deployed accounts or data.
+placed under `/tmp` on Vercel so the serverless function can start. Both that
+database and uploaded files are temporary and are not persistent across
+invocations. Use persistent external storage before relying on deployed
+accounts, data, or uploads.
