@@ -104,3 +104,11 @@ The initial listings are clearly marked demonstration data with relative
 dates. They are not real event announcements. Set `SECRET_KEY` in the
 environment (or a local `.env` file) before using accounts beyond local
 development.
+
+## Deploying to Vercel
+
+The `pyproject.toml` file configures Vercel to serve the Flask application
+through `run:app`. The app currently uses a local SQLite database, which is
+appropriate for local development but is not persistent across Vercel
+serverless invocations. Use a persistent external database before relying on
+deployed accounts or data.
