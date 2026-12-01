@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in | EventSphere{% endblock %}
+
+{% block content %}
+<section class="account-page">
+    <div class="account-intro">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Good to have<br><em>you here.</em></h1>
+        <p>Sign in to keep your local discoveries and preferences together.</p>
+        <span class="account-intro-note">YOUR KARNATAKA, YOUR WAY</span>
+    </div>
+    <div class="account-panel">
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h2>Sign in</h2>
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="form-field">
+                {{ form.email.label }}
+                {{ form.email(class_="form-control", autocomplete="email", placeholder="you@example.com") }}
+                {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.password.label }}
+                {{ form.password(class_="form-control", autocomplete="current-password", placeholder="Your password") }}
+                {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            {{ form.submit(class_="form-submit") }}
+        </form>
+        <p class="form-switch">New to EventSphere? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

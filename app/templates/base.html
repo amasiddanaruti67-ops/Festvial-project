@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f0">
+    <title>{% block title %}EventSphere | Karnataka, together{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <a class="wordmark" href="{{ url_for('main.index') }}" aria-label="EventSphere home">
+            <span class="wordmark-mark" aria-hidden="true">E</span>
+            <span>EventSphere<small>LOCAL CULTURE, FOUND</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{{ url_for('main.index') }}#events">Find events</a>
+            <a href="{{ url_for('main.index') }}#culture">Explore culture</a>
+            <a href="{{ url_for('main.index') }}#about">About</a>
+        </nav>
+        <div class="header-actions">
+            {% if current_user.is_authenticated %}
+            <a class="header-account" href="{{ url_for('auth.profile') }}">My profile</a>
+            <form class="logout-form" method="post" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="header-account logout-button" type="submit">Sign out</button>
+            </form>
+            {% else %}
+            <a class="header-account" href="{{ url_for('auth.login') }}">Sign in</a>
+            <a class="header-register" href="{{ url_for('auth.register') }}">Join EventSphere</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-stack" role="status" aria-live="polite">
+                {% for category, message in messages %}
+                <p class="flash-message flash-{{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer" id="about">
+        <a class="wordmark footer-wordmark" href="{{ url_for('main.index') }}">
+            <span class="wordmark-mark" aria-hidden="true">E</span>
+            <span>EventSphere<small>LOCAL CULTURE, FOUND</small></span>
+        </a>
+        <p>A student-built guide to gatherings, traditions and places across Karnataka.</p>
+        <span class="footer-note">Local discovery · Karnataka, India</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Create an account | EventSphere{% endblock %}
+
+{% block content %}
+<section class="account-page">
+    <div class="account-intro register-intro">
+        <p class="eyebrow">MAKE ROOM FOR SOMETHING LOCAL</p>
+        <h1>Find your next<br><em>good day out.</em></h1>
+        <p>Create a free account to keep your interests and local discoveries in one place.</p>
+        <span class="account-intro-note">NO PAID SERVICES · JUST YOUR COMMUNITY</span>
+    </div>
+    <div class="account-panel">
+        <p class="eyebrow">GET STARTED</p>
+        <h2>Create account</h2>
+        <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="form-field">
+                {{ form.name.label }}
+                {{ form.name(class_="form-control", autocomplete="name", placeholder="Your name") }}
+                {% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.email.label }}
+                {{ form.email(class_="form-control", autocomplete="email", placeholder="you@example.com") }}
+                {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.password.label }}
+                {{ form.password(class_="form-control", autocomplete="new-password", placeholder="At least 8 characters") }}
+                {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            <div class="form-field">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(class_="form-control", autocomplete="new-password", placeholder="Enter your password again") }}
+                {% for error in form.confirm_password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+            </div>
+            {{ form.submit(class_="form-submit") }}
+        </form>
+        <p class="form-switch">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+    </div>
+</section>
+{% endblock %}

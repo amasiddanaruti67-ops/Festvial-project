@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Your profile | EventSphere{% endblock %}
+
+{% block content %}
+<section class="profile-page">
+    <header class="profile-heading">
+        <p class="eyebrow">YOUR EVENTSPHERE</p>
+        <h1>A little more <em>you.</em></h1>
+        <p>Choose the places and interests that should shape your local discovery.</p>
+    </header>
+
+    <div class="profile-layout">
+        <aside class="profile-summary">
+            <span class="profile-monogram" aria-hidden="true">{{ current_user.name[0]|upper }}</span>
+            <h2>{{ current_user.name }}</h2>
+            <p>{{ current_user.email }}</p>
+            <span class="profile-member">KARNATAKA MEMBER</span>
+        </aside>
+
+        <section class="profile-panel">
+            <form method="post" novalidate>
+                {{ form.hidden_tag() }}
+                <div class="form-field">
+                    {{ form.name.label }}
+                    {{ form.name(class_="form-control", autocomplete="name") }}
+                    {% for error in form.name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                <div class="form-field">
+                    {{ form.location.label }}
+                    {{ form.location(class_="form-control") }}
+                    {% for error in form.location.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                    <small class="field-help">Your location is used to prioritize nearby discoveries.</small>
+                </div>
+
+                <fieldset class="interest-fieldset">
+                    <legend>{{ form.interests.label.text }}</legend>
+                    <p class="field-help">Pick any categories you enjoy. You can change these later.</p>
+                    <div class="interest-options">
+                        {% for value, label in form.interests.choices %}
+                        <label class="interest-option{% if value in form.interests.data %} interest-selected{% endif %}">
+                            <input type="checkbox" name="{{ form.interests.name }}" value="{{ value }}"
+                                {% if value in form.interests.data %}checked{% endif %}>
+                            <span>{{ label }}</span>
+                        </label>
+                        {% else %}
+                        <p class="field-help">No categories are available yet. Run the demo data command first.</p>
+                        {% endfor %}
+                    </div>
+                    {% for error in form.interests.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </fieldset>
+                {{ form.submit(class_="form-submit profile-submit") }}
+            </form>
+        </section>
+    </div>
+</section>
+{% endblock %}
